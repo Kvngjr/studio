@@ -47,16 +47,17 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarMenu>
+          <SidebarMenu className="gap-2">
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.href}>
                 <Link href={item.href} passHref asChild>
                   <SidebarMenuButton
                     isActive={pathname === item.href}
                     tooltip={item.label}
+                    className="h-12 justify-start"
                   >
-                    <span>
-                      <item.icon />
+                    <span className="flex items-center gap-3">
+                      <item.icon className="h-5 w-5" />
                       <span>{item.label}</span>
                     </span>
                   </SidebarMenuButton>
