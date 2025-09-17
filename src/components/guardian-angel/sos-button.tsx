@@ -13,24 +13,31 @@ export function SosButton() {
   const [countdown, setCountdown] = useState(3);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+    let timer: NodeJS.Timeout | undefined;
     if (state === 'confirming' && countdown > 0) {
       timer = setTimeout(() => setCountdown(countdown - 1), 1000);
     } else if (state === 'confirming' && countdown === 0) {
       setState('sending');
     }
-    return () => clearTimeout(timer);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [state, countdown]);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+    let timer: NodeJS.Timeout | undefined;
     if (state === 'sending') {
       timer = setTimeout(() => setState('sent'), 2000); // Simulate network request
     }
     if (state === 'sent') {
-      timer = setTimeout(() => setState('idle'), 5000); // Reset after 5 seconds
+      timer = setTimeout(() => {
+        setState('idle');
+        setCountdown(3);
+      }, 5000); // Reset after 5 seconds
     }
-    return () => clearTimeout(timer);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [state]);
 
   const handleSosClick = () => {
@@ -39,6 +46,7 @@ export function SosButton() {
       setCountdown(3);
     } else if (state === 'confirming') {
       setState('idle');
+      setCountdown(3);
     }
   };
 

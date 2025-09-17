@@ -5,13 +5,11 @@ export function useNetworkStatus() {
   const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
-    // Set initial state
-    if (typeof window !== 'undefined' && typeof window.navigator !== 'undefined') {
-        setIsOnline(window.navigator.onLine);
-    }
-    
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
+
+    // Set initial state
+    setIsOnline(navigator.onLine);
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
