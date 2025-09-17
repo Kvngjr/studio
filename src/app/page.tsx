@@ -1,5 +1,10 @@
-import { Dashboard } from '@/components/guardian-angel/dashboard';
+'use client';
+import { SosButton } from '@/components/guardian-angel/sos-button';
 
 export default function Home() {
-  return <Dashboard />;
+  return (
+    <div className="flex flex-col items-center justify-center h-full">
+      <SosButton />
+    </div>
+  );
 }
