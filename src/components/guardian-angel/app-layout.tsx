@@ -43,7 +43,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-primary" />
-            <h1 className="text-lg font-semibold">Guardian Angel</h1>
+            <h1 className="text-lg font-semibold text-sidebar-foreground">Guardian Angel</h1>
           </div>
         </SidebarHeader>
         <SidebarContent>
