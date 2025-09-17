@@ -35,7 +35,7 @@ const contacts = [
 
 export function TrustedContactsCard() {
   return (
-    <Card>
+    <Card className="bg-card/50">
       <CardHeader>
         <CardTitle>Trusted Contacts</CardTitle>
         <CardDescription>
@@ -65,7 +65,7 @@ export function TrustedContactsCard() {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">
+        <Button className="w-full" variant="secondary">
           <UserPlus className="mr-2 h-4 w-4" />
           Add New Contact
         </Button>

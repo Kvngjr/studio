@@ -78,7 +78,7 @@ export function SosButton() {
   };
 
   return (
-    <Card className="h-full shadow-lg">
+    <Card className="w-full max-w-sm bg-card/50 border-0 shadow-none">
       <CardContent className="flex flex-col items-center justify-center p-6 h-full gap-4 text-center min-h-[350px]">
         <Button
           aria-label="SOS Button"
@@ -86,15 +86,15 @@ export function SosButton() {
           className={cn(
             'h-52 w-52 rounded-full shadow-2xl transition-all duration-300 ease-in-out text-primary-foreground transform active:scale-95',
             state === 'idle' && 'bg-destructive hover:bg-destructive/90 animate-pulse',
-            state === 'confirming' && 'bg-primary/70 hover:bg-primary/80',
-            state === 'sending' && 'bg-primary cursor-not-allowed',
-            state === 'sent' && 'bg-accent cursor-not-allowed'
+            state === 'confirming' && 'bg-blue-600 hover:bg-blue-700',
+            state === 'sending' && 'bg-blue-500 cursor-not-allowed',
+            state === 'sent' && 'bg-green-500 cursor-not-allowed'
           )}
         >
           {getButtonContent()}
         </Button>
         <div className="text-center">
-          <p className="text-lg font-semibold font-headline">{getButtonText()}</p>
+          <p className="text-xl font-semibold font-headline">{getButtonText()}</p>
           <p className="text-sm text-muted-foreground">
             {state === 'idle' && 'Press and hold is not required.'}
             {state === 'sent' && 'Help is on the way.'}
