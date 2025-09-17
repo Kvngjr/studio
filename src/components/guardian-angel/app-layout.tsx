@@ -39,7 +39,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar variant="inset">
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-primary" />
@@ -71,7 +71,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
         <Header />
-        <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 h-full">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

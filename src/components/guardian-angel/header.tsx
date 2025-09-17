@@ -4,10 +4,10 @@ import { SidebarTrigger } from '../ui/sidebar';
 
 export function Header() {
   return (
-    <header className="flex items-center justify-between p-4 border-b bg-card/80 backdrop-blur-sm sticky top-0 z-10">
+    <header className="flex items-center justify-between p-4 border-b bg-card/80 backdrop-blur-sm sticky top-0 z-10 md:hidden">
       <div className="flex items-center gap-3">
-        <SidebarTrigger className="md:hidden" />
-        <ShieldCheck className="h-8 w-8 text-primary hidden md:block" />
+        <SidebarTrigger />
+        <ShieldCheck className="h-8 w-8 text-primary" />
         <h1 className="text-xl md:text-2xl font-bold text-foreground font-headline">
           Guardian Angel
         </h1>
