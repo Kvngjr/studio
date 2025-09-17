@@ -85,7 +85,7 @@ export function SosButton() {
           onClick={handleSosClick}
           className={cn(
             'h-52 w-52 rounded-full shadow-2xl transition-all duration-300 ease-in-out text-primary-foreground transform active:scale-95',
-            state === 'idle' && 'bg-destructive hover:bg-destructive/90 animate-pulse',
+            state === 'idle' && 'bg-destructive hover:bg-destructive/90',
             state === 'confirming' && 'bg-blue-600 hover:bg-blue-700',
             state === 'sending' && 'bg-blue-500 cursor-not-allowed',
             state === 'sent' && 'bg-green-500 cursor-not-allowed'
